@@ -1,0 +1,52 @@
+# shortlink 可选配置文件示例
+#
+# 启用方式:
+#   ./shortlink -config shortlink.toml
+#   CONFIG=shortlink.toml ./shortlink
+#
+# 不传 -config 时,本文件不生效,服务只生成基于 Base62 的随机短码。
+#
+# 配置块全部可选,目前支持:
+#
+#   [[passthrough]]   形态保持型短链:把命中 URL 的 host 替换为短前缀,
+#                     路径 / query / fragment 原样保留,无状态可逆。
+#
+# 字段:
+#   prefix   短前缀(路径首段),不能含 '/', '.', '#', '?'
+#   domains  命中的原始 host 列表(不含端口,自动小写匹配)
+#            第一个域名被用作"规范域名",反向解析时还原到它
+#
+# 例子:
+#   [[passthrough]]
+#   prefix  = "yt"
+#   domains = ["youtu.be", "youtube.com", "m.youtube.com", "www.youtube.com"]
+#   [[passthrough]]
+#   prefix  = "x"
+#   domains = ["x.com", "twitter.com"]
+#   [[passthrough]]
+#   prefix  = "gh"
+#   domains = ["github.com"]
+#
+# 效果:
+#   https://youtu.be/OOtYT1sAN78?t=1
+#     -> http://<host>/yt/OOtYT1sAN78?t=1
+#   https://youtube.com/watch?v=ABCDEFG
+#     -> http://<host>/yt/watch?v=ABCDEFG
+#   https://x.com/elonmusk/status/123
+#     -> http://<host>/x/elonmusk/status/123
+#   https://github.com/golang/go
+#     -> http://<host>/gh/golang/go
+#
+# 还原:
+#   /yt/OOtYT1sAN78?t=1
+#     -> 302 https://youtu.be/OOtYT1sAN78?t=1   (规范域名是列表第一位)
+#   /x/elonmusk/status/123
+#     -> 302 https://x.com/elonmusk/status/123
+
+[[passthrough]]
+prefix  = "yt"
+domains = ["youtu.be", "youtube.com", "m.youtube.com", "www.youtube.com"]
+
+[[passthrough]]
+prefix  = "x"
+domains = ["x.com", "twitter.com"]

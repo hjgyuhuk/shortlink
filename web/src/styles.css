@@ -1,0 +1,24 @@
+/*
+ * 导入顺序很关键(参考 Kumo 文档):
+ * 1. @source 让 Tailwind v4 扫描 node_modules 中 Kumo 编译产物使用到的工具类
+ * 2. Kumo 主题样式(注册 @theme token、定义语义颜色)
+ * 3. Tailwind 自身,使用上面注册的 token 生成最终样式
+ */
+@source "../node_modules/@cloudflare/kumo/dist/**/*.{js,jsx,ts,tsx}";
+@import "@cloudflare/kumo/styles/tailwind";
+@import "tailwindcss";
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family:
+    "Inter", system-ui, -apple-system, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}

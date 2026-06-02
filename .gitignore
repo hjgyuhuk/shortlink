@@ -1,0 +1,15 @@
+/shortlink
+/*.db
+/.idea/
+/.vscode/
+*.test
+*.out
+
+# 前端开发依赖与本地缓存(产物 web/dist 需要提交到仓库,供 //go:embed 嵌入)
+/web/node_modules/
+/web/.vite/
+/web/*.log
+/web/.DS_Store
+/web/*.tsbuildinfo
+shortlink-linux-amd64
+web/dist/
