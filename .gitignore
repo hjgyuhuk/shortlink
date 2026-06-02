@@ -4,6 +4,7 @@
 /.vscode/
 *.test
 *.out
+.DS_Store
 
 # 前端开发依赖与本地缓存(产物 web/dist 需要提交到仓库,供 //go:embed 嵌入)
 /web/node_modules/
