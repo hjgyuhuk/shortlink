@@ -45,7 +45,7 @@
 
 [[passthrough]]
 prefix  = "yt"
-domains = ["youtu.be", "youtube.com", "m.youtube.com", "www.youtube.com"]
+domains = ["youtube.com", "youtu.be", "m.youtube.com", "www.youtube.com"]
 
 [[passthrough]]
 prefix  = "x"

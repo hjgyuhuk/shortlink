@@ -76,7 +76,7 @@ GET /{prefix}/{rest...}   -> 302 redirect to https://{canonical}/{rest...}
 # shortlink.toml
 [[passthrough]]
 prefix  = "yt"
-domains = ["youtu.be", "youtube.com", "m.youtube.com"]
+domains = ["youtube.com", "youtu.be", "m.youtube.com"]
 
 [[passthrough]]
 prefix  = "x"
